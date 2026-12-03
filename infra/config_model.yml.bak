@@ -1,0 +1,12 @@
+model_list:
+  - model_name: qwen-coder
+    litellm_params:
+      model: hosted_vllm/Qwen/Qwen2.5-Coder-7B-Instruct
+      api_base: http://host.docker.internal:8000/v1
+      api_key: "none"
+      input_cost_per_token: 0.000001
+      output_cost_per_token: 0.000002
+
+general_settings:
+  master_key: sk-admin-xxxx
+  database_url: postgresql://user:pass@db:5432/litellm
