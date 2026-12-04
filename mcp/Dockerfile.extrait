@@ -1,0 +1,13 @@
+# --- Serveurs MCP (pôle MCP, Dorra) ---------------------------------------
+# À ajouter dans le Dockerfile de l'image OpenCode (/opt/vibecoding/opencode-image).
+# OpenCode lance lui-même ces serveurs : ils doivent être dans le même conteneur,
+# à côté des projets des étudiants. Python 3.10 ou plus est nécessaire.
+# git sert à l'outil faits_projet (historique des commits).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 python3-venv git \
+ && rm -rf /var/lib/apt/lists/*
+COPY mcp/ /opt/mcp/
+RUN python3 -m venv /opt/mcp/.venv \
+ && /opt/mcp/.venv/bin/pip install --no-cache-dir -r /opt/mcp/requirements.txt
+# Puis ajouter le contenu de mcp/opencode-mcp.json dans la configuration d'OpenCode
+# de l'image (partie "mcp" de opencode.json).

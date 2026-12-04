@@ -1,0 +1,19 @@
+{
+  "mcp": {
+    "donnees-test": {
+      "type": "local",
+      "command": ["/opt/mcp/.venv/bin/python", "/opt/mcp/serveur.py"],
+      "enabled": true
+    },
+    "diagramme": {
+      "type": "local",
+      "command": ["/opt/mcp/.venv/bin/python", "/opt/mcp/serveur_diagramme.py"],
+      "enabled": true
+    },
+    "pitch": {
+      "type": "local",
+      "command": ["/opt/mcp/.venv/bin/python", "/opt/mcp/serveur_pitch.py"],
+      "enabled": true
+    }
+  }
+}
